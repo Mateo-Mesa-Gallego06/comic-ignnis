@@ -1,0 +1,343 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+}
+
+.contenedor {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ESCENARIO */
+.escenario {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* PERSONAJE */
+.personaje {
+        position: absolute;
+        width: 13%;
+        left: 18vh;
+        top: 30vh;
+        z-index: 5;
+}
+
+.personaje2 {
+        position: absolute;
+        width: 13%;
+        left: 35vh;
+        top: 35vh;
+        z-index: 5;
+        animation:resplandor 1.8s infinite ease-in-out;
+        filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+}
+
+.personaje3{
+    position:absolute;
+    width:11%;
+    left:53vh;
+    top:30vh;
+    z-index:5;
+
+    /* Empieza invisible */
+    opacity:0;
+
+    transition:opacity 1.2s ease;
+
+    animation:resplandor 1.8s infinite ease-in-out;
+}
+
+/* MARIPOSA con efecto glow */
+#mari {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  left: 128vh;
+  top: 85px;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 50%;
+  filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+}
+
+.mariposa-animada {
+  animation: mariAnim 8s linear forwards;
+}
+
+@keyframes mariAnim {
+  100% {
+    left: -775px;
+    top: 100px;
+  }
+}
+
+/* SOMBRA */
+#sombra {
+  position: absolute;
+  left: 0;
+  top: -16px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* OJOS */
+#ojos {
+  position: absolute;
+  width: 4%;
+  left: 80vh;
+  top: 20vh;
+  opacity: .41;
+  cursor: pointer;
+}
+
+#ojos-1 {
+  position: absolute;
+  width: 4%;
+  left: 20vh;
+  top: 204px;
+  opacity: .16;
+  cursor: pointer;
+}
+
+#ojos-2 {
+  position: absolute;
+  width: 5.5%;
+  left: 841px;
+  top: 269px;
+  opacity: .20;
+  cursor: pointer;
+}
+
+#ojos-3 {
+  position: absolute;
+  width: 3%;
+  left: 30vh;
+  top: 205px;
+  opacity: .06;
+  cursor: pointer;
+}
+
+/* BOTÓN IGNNIS EN EL TRONCO DEL ÁRBOL */
+#btn-ignnis {
+  position: absolute;
+  left: 1vh;   /* ajusta según la posición del tronco */
+  top: 23vh;    /* ajusta según la altura del tronco */
+  z-index: 50;
+  filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+  animation: bounceIgnnis 2s infinite;
+}
+
+/* Animación de rebote */
+@keyframes bounceIgnnis {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Barra superior */
+.barra-superior {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 300;
+}
+
+/* Botones generales */
+.btn-svg {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: .25s ease;
+}
+
+.btn-svg img {
+  width: 78px;
+  height: auto;
+  display: block;
+}
+
+.btn-svg:hover {
+  transform: scale(1.08);
+}
+
+.btn-svg:active {
+  transform: scale(.95);
+}
+
+/* Flechas */
+.btn-atras {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 300;
+}
+
+.btn-atras img {
+  width: 90px;
+}
+
+.btn-siguiente {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 300;
+}
+
+.btn-siguiente img {
+  width: 90px;
+}
+
+.btn-atras:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.btn-siguiente:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* ===========================
+   ZOOM AL HACER CLICK EN AINA
+=========================== */
+
+.contenedor{
+    transition: transform 1.2s ease;
+    transform-origin: 28% 42%;
+}
+
+.contenedor.zoom-aina{
+    transform: scale(1.25);
+}
+
+.personaje2{
+    cursor:pointer;
+}
+
+/*=========================================
+            CUADRO DE DIÁLOGO
+=========================================*/
+
+.dialogo{
+
+    position:absolute;
+
+    top:50%;
+    left:66%;
+
+    transform:translate(-50%,-50%) scale(.95);
+
+    width:34%;
+    max-width:650px;
+    min-width:420px;
+
+    padding:28px 35px;
+
+    background:rgba(8,18,17,.88);
+
+    border:3px solid #67d6e3;
+
+    border-radius:22px;
+
+    box-shadow:
+        0 0 25px rgba(103,214,227,.30),
+        0 12px 35px rgba(0,0,0,.45);
+
+    color:#F7FAFA;
+
+    font-size:22px;
+    font-weight:500;
+    line-height:1.7;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    
+
+    text-align:left;
+
+    text-shadow:
+        2px 2px 8px rgba(0,0,0,.95);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+
+    z-index:250;
+
+}
+
+.dialogo p{
+
+    margin:0;
+
+}
+
+.dialogo.mostrar{
+
+    opacity:1;
+    visibility:visible;
+
+    transform:translate(-50%,-50%) scale(1);
+
+}
+
+/*=========================================
+            MONSTRUO
+=========================================*/
+
+.personaje4{
+
+    position:absolute;
+
+    width:18%;
+
+    left:120vh;      /* Cambia esta posición */
+
+    top:15vh;       /* Cambia esta posición */
+
+    z-index:6;
+
+    opacity:0;
+
+    transition:opacity 1.2s ease;
+
+}
+
+/*=========================================
+        SEGUNDO BOTÓN IGNNIS
+=========================================*/
+
+#btn-ignnis2{
+
+    position:absolute;
+
+    left:120vh;      /* Ajusta donde quieras */
+
+    top:28vh;
+
+    z-index:50;
+
+    filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+
+    animation:bounceIgnnis 2s infinite;
+
+}

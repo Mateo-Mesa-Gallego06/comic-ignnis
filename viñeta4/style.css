@@ -1,0 +1,315 @@
+/*==================================================== RESET ====================================================*/
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html, body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+}
+
+/*==================================================== CONTENEDOR ====================================================*/
+.container{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/*==================================================== ESCENARIO ====================================================*/
+.escenario{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  z-index:0;
+}
+
+/*==================================================== ELEMENTOS SVG ====================================================*/
+#cuerda{
+  position:absolute;
+  width:10%;
+  left:22.2%;
+  top:30%;
+  cursor:pointer;
+  z-index:20;
+  filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+}
+#cuerda:hover{
+  filter:drop-shadow(0 0 10px rgba(255,255,180,.8));
+}
+
+/*==============================*/
+#costal{
+  position:absolute;
+  width:10%;
+  left:80.5%;
+  top:42%;
+  cursor:pointer;
+  z-index:20;
+  filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+}
+#costal:hover{
+  filter:drop-shadow(0 0 10px rgba(255,255,180,.8));
+}
+
+/*==============================*/
+#balde{
+  position:absolute;
+  width:7%;
+  left:60%;
+  top:76%;
+  cursor:pointer;
+  z-index:20;
+  filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+}
+#balde:hover{
+  filter:drop-shadow(0 0 10px rgba(255,255,180,.8));
+}
+
+/*==================================================== LUCES ====================================================*/
+#Luces{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#Luces .cls-12{
+  fill:#fff9d6;
+  opacity:.4;
+  filter:drop-shadow(0 0 6px #fff9d6);
+  animation:titilarIntenso 3s ease-in-out infinite;
+}
+
+#Luces .cls-12:nth-child(3n){ animation-delay:.6s; }
+#Luces .cls-12:nth-child(4n){ animation-delay:1.2s; }
+#Luces .cls-12:nth-child(5n){ animation-delay:1.8s; }
+
+@keyframes titilarIntenso{
+  0%{ opacity:.3; filter:drop-shadow(0 0 4px #fff9d6); }
+  25%{ opacity:1; filter:drop-shadow(0 0 14px #fff9d6); }
+  50%{ opacity:.5; filter:drop-shadow(0 0 8px #fff9d6); }
+  75%{ opacity:1; filter:drop-shadow(0 0 16px #fff9d6); }
+  100%{ opacity:.3; filter:drop-shadow(0 0 4px #fff9d6); }
+}
+
+/*==================================================== PAJA ====================================================*/
+#Bloque_1:hover, #Bloque_2:hover{
+  animation:temblorPaja .4s infinite;
+}
+#Bloque_1:active, #Bloque_2:active{
+  animation:temblorPaja .4s 3;
+}
+
+@keyframes temblorPaja{
+  0%{ transform:translateX(0); }
+  25%{ transform:translateX(-2px); }
+  50%{ transform:translateX(2px); }
+  75%{ transform:translateX(-2px); }
+  100%{ transform:translateX(0); }
+}
+
+/*==================================================== BOTÓN IGNNIS ====================================================*/
+#btn-ignnis {
+  position: absolute;
+  left: 65vh;   /* ajusta según la posición del tronco */
+  top: 60vh;    /* ajusta según la altura del tronco */
+  z-index: 50;
+  filter:drop-shadow(0 0 8px rgba(255,225,80,.9));
+  animation: bounceIgnnis 2s infinite;
+}
+
+@keyframes bounceIgnnis {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/*==================================================== BARRA SUPERIOR ====================================================*/
+.barra-superior {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 300;
+}
+
+/*==================================================== BOTONES ====================================================*/
+.btn-svg {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: .25s ease;
+}
+
+.btn-svg img {
+  width: 78px;
+  height: auto;
+  display: block;
+}
+
+.btn-svg:hover {
+  transform: scale(1.08);
+}
+
+.btn-svg:active {
+  transform: scale(.95);
+}
+
+/*==================================================== FLECHAS ====================================================*/
+.btn-atras {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 300;
+}
+.btn-atras img { width: 90px; }
+
+.btn-siguiente {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 300;
+}
+.btn-siguiente img { width: 90px; }
+
+.btn-atras:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+.btn-siguiente:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+/*====================================================
+                PERSONAJES
+====================================================*/
+
+.personaje{
+
+    position:absolute;
+
+    opacity:0;
+
+    transition:opacity 1.2s ease;
+
+    pointer-events:none;
+
+    z-index:25;
+
+}
+
+/* PADRE */
+
+.padre{
+
+    width:13%;
+
+    left:35%;
+
+    top:57%;
+
+}
+
+/* AINA */
+
+.aina{
+
+    width:15%;
+
+    left:50%;
+
+    top:45%;
+
+}
+
+/* KIRAN */
+
+.kiran{
+
+    width:12%;
+
+    left:64%;
+
+    top:42%;
+
+}
+
+/*====================================================
+                CUADRO DE DIÁLOGO
+====================================================*/
+
+.dialogo{
+
+    position:absolute;
+
+    top:18%;
+    left:47%;
+
+    transform:translate(-50%,-50%) scale(.95);
+
+    width:34%;
+    max-width:650px;
+    min-width:420px;
+
+    padding:28px 35px;
+
+    background:rgba(8,18,17,.90);
+
+    border:3px solid #67d6e3;
+
+    border-radius:22px;
+
+    box-shadow:
+        0 0 25px rgba(103,214,227,.30),
+        0 12px 35px rgba(0,0,0,.45);
+
+    color:#F7FAFA;
+
+    font-size:22px;
+    font-weight:500;
+    line-height:1.7;
+    font-family:system-ui, sans-serif;
+
+    text-shadow:
+        2px 2px 8px rgba(0,0,0,.95);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+
+    z-index:200;
+
+}
+
+.dialogo.mostrar{
+
+    opacity:1;
+    visibility:visible;
+
+    transform:translate(-50%,-50%) scale(1);
+
+}
+
+.dialogo p{
+
+    margin:0;
+
+}

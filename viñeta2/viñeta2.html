@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viñeta 2</title>
+
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- CAPA DE OSCURIDAD -->
+<div id="oscuro"></div>
+
+    <!-- =========================
+         BARRA SUPERIOR
+    ========================== -->
+    <div class="barra-superior">
+
+        <!-- MUTE -->
+        <button class="btn-svg" onclick="toggleMute()" type="button">
+            <img src="./Botones/BotonMute.svg" alt="Audio">
+        </button>
+
+        <!-- INICIO -->
+        <button class="btn-svg" onclick="inicio()" type="button">
+            <img src="./Botones/BotonInicio.svg" alt="Inicio">
+        </button>
+
+        <!-- IGNNIS -->
+        <button
+        id="btnIgnnis"
+        class="btn-svg"
+        onclick="abrirIgnnis()"
+        type="button">
+
+<img src="./Botones/BotonIgnnis.svg">
+
+</button>
+
+    </div>
+
+    <!-- FLECHA IZQUIERDA -->
+    <button class="btn-svg btn-atras" onclick="retroceder()" type="button">
+        <img src="./Botones/BotonIzquierda.svg" alt="Atrás">
+    </button>
+
+    <!-- FLECHA DERECHA -->
+    <button class="btn-svg btn-siguiente" onclick="avanzar()" type="button">
+        <img src="./Botones/BotonDerecha.svg" alt="Siguiente">
+    </button>
+
+    <!-- AUDIO -->
+    <audio id="audioComic">
+        <source src="./Audios/Viñeta 2.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PERSONAJE -->
+     <div id="padre"></div>
+    <div id="aina" class="interactivo"></div>
+
+    <!-- CUADRO DE TEXTO -->
+    <div id="dialogo" class="dialogo">
+        <p>
+           Padre Theo aparece entre la neblina, con el rostro marcado por la preocupación. 
+           Sus ojos detonan que no ha dormido. Aina, exhausta, descansa al pie de un árbol.
+           Luego... Aparece Kiran, interrumpe entre la maleza. Su andar es guiado, casi hipnótico.
+        </p>
+    </div>
+
+</div>
+
+<!-- LOTTIE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+
+<script>
+
+const container = document.getElementById("container");
+const aina = document.getElementById("aina");
+const dialogo = document.getElementById("dialogo");
+const oscuro = document.getElementById("oscuro");
+const audio = document.getElementById("audioComic");
+
+
+let primeraVez = true;
+
+/*========================================
+    LOTTIE
+========================================*/
+
+const ainaAnimada = lottie.loadAnimation({
+
+    container: aina,
+    renderer: "svg",
+    loop: false,
+    autoplay: false,
+    path: "img/aina.json"
+
+});
+
+const padre = document.getElementById("padre");
+
+const padreAnimado = lottie.loadAnimation({
+
+    container: padre,
+    renderer: "svg",
+    loop: false,
+    autoplay: false,
+    path: "img2/padre.json"
+
+});
+
+
+/*========================================
+    OCULTAR TEXTO AL TERMINAR AUDIO
+========================================*/
+
+audio.addEventListener("ended", () => {
+
+    dialogo.classList.add("mostrar");
+
+escribirTexto(textoNarracion);
+
+});
+
+/*========================================
+    MUTE
+========================================*/
+
+function toggleMute(){
+
+    audio.muted = !audio.muted;
+
+}
+
+function escribirTexto(texto, velocidad = 35){
+
+    if(escribiendo) return;
+
+    escribiendo = true;
+
+    textoDialogo.innerHTML = "";
+
+    let i = 0;
+
+    const intervalo = setInterval(()=>{
+
+        textoDialogo.innerHTML += texto.charAt(i);
+
+        i++;
+
+        if(i >= texto.length){
+
+            clearInterval(intervalo);
+
+            escribiendo = false;
+
+        }
+
+    }, velocidad);
+
+}
+
+/*========================================
+    SIGUIENTE
+========================================*/
+
+function avanzar(){
+
+    window.location.href = "vineta2.html";
+
+}
+
+/*========================================
+    ATRÁS
+========================================*/
+
+function retroceder(){
+
+    window.history.back();
+
+}
+
+/*========================================
+    INICIO
+========================================*/
+
+function inicio(){
+
+    window.location.href = "index.html";
+
+}
+
+/*========================================
+    BOTÓN IGNNIS
+========================================*/
+
+function abrirIgnnis(){
+
+    if(container.classList.contains("zoom-aina")){
+
+        // CERRAR
+
+        container.classList.remove("zoom-aina");
+
+        dialogo.classList.remove("mostrar");
+
+        padre.style.opacity="0";
+
+        oscuro.classList.remove("activo");
+
+    }else{
+
+        // PRIMERO oscurecer
+        oscuro.classList.add("activo");
+
+        // Después hacer el resto
+        setTimeout(()=>{
+
+            container.classList.add("zoom-aina");
+
+            dialogo.classList.add("mostrar");
+
+            ainaAnimada.stop();
+            ainaAnimada.play();
+
+            padre.style.opacity="1";
+
+            padreAnimado.stop();
+            padreAnimado.play();
+
+            if(primeraVez){
+
+                audio.play();
+
+                primeraVez=false;
+
+            }
+
+        },600); // espera a que termine el fundido
+
+    }
+
+}
+
+function retroceder() {
+    window.location.href = "../viñeta1ig/viñeta1.html";
+}
+
+function avanzar() {
+    window.location.href = "../viñeta3/index3.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viñeta 3</title>
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+  <!-- Fondo -->
+  <img class="escenario" src="./Escenario 2 - Melisa.svg" alt="Escenario">
+
+  <!-- Personaje -->
+  <img class="personaje" src="./Padre.png" alt="Padre">
+  <img class="personaje2" id="aina" src="./Aina Arrodillada.png" alt="Aina">
+  <img class="personaje3" id="kiran" src="./Kiran.png" alt="Kiran">
+  <img class="personaje4" id="monstruo" src="./Monstruo.png" alt="Monstruo">
+
+  <!-- Animaciones -->
+  <div id="mari"></div>
+
+  <div id="ojos"></div>
+  <div id="ojos-1"></div>
+  <div id="ojos-2"></div>
+  <div id="ojos-3"></div>
+
+  <div id="sombra"></div>
+
+  <!-- Botón Ignnis en el tronco del árbol -->
+  <button id="btn-ignnis" class="btn-svg" type="button" onclick="abrirIgnnis()">
+    <img src="./Botones/BotonIgnnis.svg" alt="IGNNIS">
+  </button>
+
+  <button id="btn-ignnis2" class="btn-svg" type="button" onclick="abrirMonstruo()">
+    <img src="./Botones/BotonIgnnis.svg" alt="IGNNIS">
+</button>
+
+
+
+</div>
+
+<div class="barra-superior">
+  <!-- MUTE -->
+  <button class="btn-svg" onclick="toggleMute()" type="button">
+    <img src="./Botones/BotonMute.svg" alt="Audio">
+  </button>
+
+  <!-- INICIO -->
+  <button class="btn-svg" onclick="inicio()" type="button">
+    <img src="./Botones/BotonInicio.svg" alt="Inicio">
+  </button>
+</div>
+
+<!-- FLECHA IZQUIERDA -->
+<button class="btn-svg btn-atras" onclick="retroceder()" type="button">
+  <img src="./Botones/BotonIzquierda.svg" alt="Atrás">
+</button>
+
+<!-- FLECHA DERECHA -->
+<button class="btn-svg btn-siguiente" onclick="avanzar()" type="button">
+  <img src="./Botones/BotonDerecha.svg" alt="Siguiente">
+</button>
+
+<!-- AUDIO -->
+<audio id="audioComic">
+  <source src="./Audios/Viñeta 3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CUADRO DE DIÁLOGO -->
+<div id="dialogo" class="dialogo">
+    <p>
+        Los tres observan una criatura deformada: piel abierta, ojos multiplicados.
+        Sus restos flotan parcialmente en la orilla negra del manantial.
+    </p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+<script>
+  /* =======================
+     MARIPOSA
+  ======================== */
+  const mariAnim = lottie.loadAnimation({
+    container: document.getElementById("mari"),
+    renderer: "svg",
+    loop: false,
+    autoplay: false,
+    path: "Animaciones/Mariposa melisa.json"
+  });
+
+  document.getElementById("mari").addEventListener("click", () => {
+    mariAnim.stop();
+    mariAnim.play();
+    document.getElementById("mari").classList.add("mariposa-animada");
+  });
+
+  /* =======================
+     SOMBRA
+  ======================== */
+  const sombraAnim = lottie.loadAnimation({
+    container: document.getElementById("sombra"),
+    renderer: "svg",
+    loop: false,
+    autoplay: false,
+    path: "Animaciones/Sombra meli.json"
+  });
+
+  /* =======================
+     BOTÓN IGNNIS
+  ======================== */
+  function abrirIgnnis() {
+    sombraAnim.stop();
+    sombraAnim.play();
+  }
+
+  
+  /* =======================
+     OJOS
+  ======================== */
+  lottie.loadAnimation({
+    container: document.getElementById("ojos"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "Animaciones/ojos melii.json"
+  });
+
+  lottie.loadAnimation({
+    container: document.getElementById("ojos-1"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "Animaciones/ojos melii.json"
+  });
+
+  lottie.loadAnimation({
+    container: document.getElementById("ojos-2"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "Animaciones/ojos melii.json"
+  });
+
+  lottie.loadAnimation({
+    container: document.getElementById("ojos-3"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "Animaciones/ojos melii.json"
+  });
+
+ /* =======================
+   CLICK EN AINA
+======================= */
+
+const aina = document.getElementById("aina");
+const contenedor = document.querySelector(".contenedor");
+const audio = document.getElementById("audioComic");
+
+let muted = false;
+let zoomActivo = false;
+
+const dialogo = document.getElementById("dialogo");
+
+const kiran = document.getElementById("kiran");
+
+const monstruo = document.getElementById("monstruo");
+
+aina.addEventListener("click", () => {
+
+    if (!zoomActivo) {
+
+        // Activar zoom
+        contenedor.classList.add("zoom-aina");
+
+        // Mostrar diálogo
+        dialogo.classList.add("mostrar");
+
+        // Mostrar a Kiran
+        kiran.style.opacity = "1";
+
+        // Reiniciar audio
+        audio.currentTime = 0;
+
+        if (!muted) {
+            audio.play();
+        }
+
+    } else {
+
+        // Quitar zoom
+        contenedor.classList.remove("zoom-aina");
+
+        // Ocultar diálogo
+        dialogo.classList.remove("mostrar");
+
+        // Ocultar a Kiran
+        kiran.style.opacity = "0";
+
+    }
+
+    zoomActivo = !zoomActivo;
+
+});
+
+/* =======================
+   BOTÓN MUTE
+======================= */
+
+function toggleMute(){
+
+    muted = !muted;
+    audio.muted = muted;
+
+}
+
+/* =======================
+   SEGUNDO BOTÓN IGNNIS
+======================= */
+
+let monstruoVisible = false;
+
+function abrirMonstruo(){
+
+    if(!monstruoVisible){
+
+        monstruo.style.opacity = "1";
+
+    }else{
+
+        monstruo.style.opacity = "0";
+
+    }
+
+    monstruoVisible = !monstruoVisible;
+
+}
+
+function retroceder() {
+    window.location.href = "../viñeta2/viñeta2.html";
+}
+
+function avanzar() {
+    window.location.href = "../viñeta4/index.html";
+}
+</script>
+
+</body>
+</html>

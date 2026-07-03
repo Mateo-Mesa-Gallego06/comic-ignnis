@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viñeta 1</title>
+
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- =========================
+         BARRA SUPERIOR
+    ========================== -->
+    <div class="barra-superior">
+
+        <!-- MUTE -->
+        <button class="btn-svg" onclick="toggleMute()" type="button">
+            <img src="./Botones/BotonMute.svg" alt="Audio">
+        </button>
+
+        <!-- INICIO -->
+        <button class="btn-svg" onclick="inicio()" type="button">
+            <img src="./Botones/BotonInicio.svg" alt="Inicio">
+        </button>
+
+
+    </div>
+
+
+
+    <!-- FLECHA DERECHA -->
+    <button class="btn-svg btn-siguiente" onclick="avanzar()" type="button">
+        <img src="./Botones/BotonDerecha.svg" alt="Siguiente">
+    </button>
+
+
+    <!-- AUDIO -->
+    <audio id="audioComic">
+        <source src="./Audios/Viñeta1/Viñeta 1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PERSONAJE -->
+    <div id="aina" class="interactivo"></div>
+
+    <!-- CUADRO DE TEXTO -->
+    <div id="dialogo" class="dialogo">
+        <p>
+            Una espesura enfermiza. Hiedras oscuras cuelgan como lenguas
+            muertas. Un manantial brota en medio de las grietas.
+            Su agua parece limpia… pero hay algo antinatural en su brillo.
+        </p>
+    </div>
+
+</div>
+
+<!-- LOTTIE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+
+<script>
+
+const container = document.getElementById("container");
+const aina = document.getElementById("aina");
+const dialogo = document.getElementById("dialogo");
+const audio = document.getElementById("audioComic");
+
+
+let primeraVez = true;
+
+/*========================================
+    LOTTIE
+========================================*/
+
+const ainaAnimada = lottie.loadAnimation({
+
+    container: aina,
+    renderer: "svg",
+    loop: false,
+    autoplay: false,
+    path: "img/ainajson.json"
+
+});
+
+/*========================================
+    CLICK AINA
+========================================*/
+
+aina.addEventListener("click", () => {
+
+    // Si ya estaba ampliado, volver al estado inicial
+    if (container.classList.contains("zoom-aina")) {
+
+        container.classList.remove("zoom-aina");
+
+        dialogo.classList.remove("mostrar");
+
+textoDialogo.innerHTML = "";
+
+    } else {
+
+        // Hacer zoom
+        container.classList.add("zoom-aina");
+
+        // Animación
+        ainaAnimada.stop();
+        ainaAnimada.play();
+
+        // Mostrar diálogo
+        dialogo.classList.add("mostrar");
+
+        // Solo la primera vez inicia el audio
+        if (primeraVez) {
+
+            audio.play();
+
+            primeraVez = false;
+
+        }
+
+    }
+
+});
+
+/*========================================
+    OCULTAR TEXTO AL TERMINAR AUDIO
+========================================*/
+
+audio.addEventListener("ended", () => {
+
+    dialogo.classList.add("mostrar");
+
+escribirTexto(textoNarracion);
+
+});
+
+/*========================================
+    MUTE
+========================================*/
+
+function toggleMute(){
+
+    audio.muted = !audio.muted;
+
+}
+
+function escribirTexto(texto, velocidad = 35){
+
+    if(escribiendo) return;
+
+    escribiendo = true;
+
+    textoDialogo.innerHTML = "";
+
+    let i = 0;
+
+    const intervalo = setInterval(()=>{
+
+        textoDialogo.innerHTML += texto.charAt(i);
+
+        i++;
+
+        if(i >= texto.length){
+
+            clearInterval(intervalo);
+
+            escribiendo = false;
+
+        }
+
+    }, velocidad);
+
+}
+
+/*========================================
+    SIGUIENTE
+========================================*/
+
+function avanzar(){
+
+    window.location.href = "vineta2.html";
+
+}
+
+/*========================================
+    ATRÁS
+========================================*/
+
+function retroceder(){
+
+    window.history.back();
+
+}
+
+/*========================================
+    INICIO
+========================================*/
+
+function inicio(){
+
+    window.location.href = "index.html";
+
+}
+
+/*========================================
+    BOTÓN IGNNIS
+========================================*/
+
+function abrirIgnnis(){
+
+    window.location.href = "ignnis.html";
+
+}
+
+function avanzar() {
+    window.location.href = "../viñeta2/viñeta2.html";
+}
+</script>
+
+</body>
+</html>
